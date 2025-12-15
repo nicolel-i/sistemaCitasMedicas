@@ -71,5 +71,4 @@ public class DoctorController {
         Doctor updated = doctorService.updateDoctor(id, dto);
         return ResponseEntity.ok(updated);
     }
-
 }

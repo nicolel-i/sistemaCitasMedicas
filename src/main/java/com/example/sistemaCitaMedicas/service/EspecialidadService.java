@@ -15,4 +15,6 @@ public interface EspecialidadService {
     Especialidad updateEspecialidad(String especialidadId, Especialidad especialidad);
 
     void deleteEspecialidad(String especialidadId);
+
+    List<Especialidad> listEspecialidadLimit(int limit);
 }

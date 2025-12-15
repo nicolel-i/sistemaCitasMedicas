@@ -23,16 +23,8 @@ public class EspecialidadController {
         return ResponseEntity.status(HttpStatus.CREATED).body(newEspecialidad);
     }
 
-    @GetMapping("/list")
-    public ResponseEntity<List<Especialidad>> listEspecialidad() {
-        List<Especialidad> especialidad = especialidadService.listEspecialidad();
-        return ResponseEntity.ok(especialidad);
-    }
-
     @PutMapping("/update/{especialidadId}")
-    public ResponseEntity<?> updateEspecialidad(
-            @PathVariable String especialidadId,
-            @RequestBody Especialidad especialidad) {
+    public ResponseEntity<?> updateEspecialidad(@PathVariable String especialidadId, @RequestBody Especialidad especialidad) {
 
         try {
             Especialidad updateEspecialidad = new Especialidad();
@@ -60,4 +52,18 @@ public class EspecialidadController {
         }
     }
 
+    @GetMapping("/list")
+    public ResponseEntity<List<Especialidad>> listEspecialidad(
+            @RequestParam(required = false) Integer limit) {
+
+        List<Especialidad> especialidades;
+
+        if (limit != null && limit > 0) {
+            especialidades = especialidadService.listEspecialidadLimit(limit);
+        } else {
+            especialidades = especialidadService.listEspecialidad();
+        }
+
+        return ResponseEntity.ok(especialidades);
+    }
 }

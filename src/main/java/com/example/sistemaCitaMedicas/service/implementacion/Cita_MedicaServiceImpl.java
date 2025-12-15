@@ -93,4 +93,14 @@ public class Cita_MedicaServiceImpl implements Cita_MedicaService {
 
         return cita_medicaRepository.save(citaBD);
     }
+
+    @Override
+    public List<Cita_Medica> getCitasByPaciente(Long idPaciente) {
+        return cita_medicaRepository.findByPaciente_IdPaciente(idPaciente);
+    }
+
+    @Override
+    public List<Cita_Medica> getCitasByDoctor(Long idDoctor) {
+        return cita_medicaRepository.findByDoctor_IdDoctor(idDoctor);
+    }
 }

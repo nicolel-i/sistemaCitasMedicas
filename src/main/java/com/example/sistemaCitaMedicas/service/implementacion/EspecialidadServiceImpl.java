@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import org.springframework.data.domain.PageRequest;
+
 
 @Service
 public class EspecialidadServiceImpl implements EspecialidadService {
@@ -48,6 +50,13 @@ public class EspecialidadServiceImpl implements EspecialidadService {
         if (especialidadRepository.existsById(especialidadId)) {
             especialidadRepository.deleteById(especialidadId);
         }
+    }
+
+    @Override
+    public List<Especialidad> listEspecialidadLimit(int limit) {
+        return especialidadRepository
+                .findAll(PageRequest.of(0, limit))
+                .getContent();
     }
 }
 

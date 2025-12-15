@@ -74,4 +74,17 @@ public class Cita_MedicaController {
         Cita_Medica updatedCita = citaMedicaService.updateCita_Medica(citaMedicaId, updateDTO);
         return new ResponseEntity<>(updatedCita, HttpStatus.OK);
     }
+
+    @GetMapping("/paciente/{idPaciente}")
+    public ResponseEntity<List<Cita_Medica>> getCitasByPaciente(@PathVariable Long idPaciente) {
+        List<Cita_Medica> citas = citaMedicaService.getCitasByPaciente(idPaciente);
+        return ResponseEntity.ok(citas);
+    }
+
+    @GetMapping("/doctor/{idDoctor}")
+    public ResponseEntity<List<Cita_Medica>> getCitasByDoctor(@PathVariable Long idDoctor) {
+        List<Cita_Medica> citas = citaMedicaService.getCitasByDoctor(idDoctor);
+        return ResponseEntity.ok(citas);
+    }
+
 }
