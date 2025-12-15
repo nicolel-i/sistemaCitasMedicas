@@ -62,23 +62,16 @@ public class Cita_MedicaController {
 
 
     @PostMapping("/registerDTO")
-    public ResponseEntity<?> registerCitaMedicaDTO(@RequestBody CitaMedicaCreateDTO dto) {
-        try {
-            Cita_Medica newCita = cita_medicaService.registerCitaMedicaDTO(dto);
-            return ResponseEntity.status(HttpStatus.CREATED).body(newCita);
+    public ResponseEntity<Cita_Medica> registerCitaMedicaDTO(@RequestBody CitaMedicaCreateDTO dto) {
 
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
-        }
+        Cita_Medica newCita = cita_medicaService.registerCitaMedicaDTO(dto);
+        return new ResponseEntity<>(newCita, HttpStatus.CREATED);
     }
 
     @PutMapping("/updateDTO/{id}")
-    public ResponseEntity<Cita_Medica> updateCitaMedica(
-            @PathVariable("id") String citaMedicaId,
-            @RequestBody CitaMedicaUpdateDTO updateDTO) {
+    public ResponseEntity<Cita_Medica> updateCitaMedica(@PathVariable("id") String citaMedicaId, @RequestBody CitaMedicaUpdateDTO updateDTO) {
 
         Cita_Medica updatedCita = citaMedicaService.updateCita_Medica(citaMedicaId, updateDTO);
         return new ResponseEntity<>(updatedCita, HttpStatus.OK);
     }
-
 }

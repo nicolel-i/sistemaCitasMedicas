@@ -52,20 +52,14 @@ public class Cita_MedicaServiceImpl implements Cita_MedicaService {
 
     @Override
     public void deleteCita_Medica(String cita_medicaId) {
-        try {
-            // Verificar si la cita médica existe en la base de datos
-            if (!cita_medicaRepository.existsById(cita_medicaId)) {
-                throw new RuntimeException("Cita médica no encontrada con el ID: " + cita_medicaId);
-            }
 
-            // Intentar eliminar la cita médica
-            cita_medicaRepository.deleteById(cita_medicaId);
-        } catch (Exception e) {
-            // Manejo de cualquier excepción (por ejemplo, problemas con claves foráneas)
-            throw new RuntimeException("Error al eliminar la cita médica: " + e.getMessage());
-        }
+        Cita_Medica citaExisting = cita_medicaRepository.findById(cita_medicaId)
+                .orElseThrow(() -> new RuntimeException(
+                        "Cita médica no encontrada con el ID: " + cita_medicaId
+                ));
+
+        cita_medicaRepository.deleteById(cita_medicaId);
     }
-
 
     @Override
     public Cita_Medica registerCitaMedicaDTO(CitaMedicaCreateDTO dto) {
@@ -74,11 +68,9 @@ public class Cita_MedicaServiceImpl implements Cita_MedicaService {
         Paciente paciente = pacienteRepository.findById(dto.getIdPaciente())
                 .orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
 
-        // Buscar Doctor
         Doctor doctor = doctorRepository.findById(dto.getIdDoctor())
                 .orElseThrow(() -> new RuntimeException("Doctor no encontrado"));
 
-        // Crear cita médica
         Cita_Medica cita = new Cita_Medica();
         cita.setIdCita(dto.getIdCita());
         cita.setPaciente(paciente);
@@ -95,7 +87,6 @@ public class Cita_MedicaServiceImpl implements Cita_MedicaService {
         Cita_Medica citaBD = cita_medicaRepository.findById(citaMedicaId)
                 .orElseThrow(() -> new RuntimeException("Cita médica no encontrada"));
 
-        // Actualizar los campos de la cita médica
         citaBD.setFecha(dto.getFecha());
         citaBD.setHora(dto.getHora());
         citaBD.setMotivo(dto.getMotivo());
